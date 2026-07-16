@@ -1,3 +1,4 @@
+https://unified-margin-perps-predictions.streamlit.app/
 
 Unified Margin Engine calculates margin requirements for perpetuals hedged with predictions or vice versa. If bets are inversely coorelated, it calculates how much margin can be unlocked for the user. The dashboard allows the user to select these perps: BTC, ETH, SOL, HYPE, ZEC, and these predictions: BTC/ETH/SOL at the end of 2026.
 
