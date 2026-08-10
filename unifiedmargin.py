@@ -532,8 +532,7 @@ st.markdown(
     <div class="top">
       <h1>Unified Margin Engine</h1>
       <p>
-        Margin efficiency for perps hedged with prediction markets —
-        unlock collateral when positions offset.
+        Unified Margin Efficiency for Crypto Perps and Predictions.
       </p>
     </div>
     """,
@@ -543,7 +542,7 @@ st.markdown(
 st.markdown(
     """
     <div class="block">
-      <div class="kicker">Book</div>
+      <div class="kicker">Portfolio</div>
       <p class="hint">Pair a perpetual with an end-of-2026 prediction outcome.</p>
     </div>
     """,
@@ -720,10 +719,10 @@ st.markdown(
       <div class="kicker">Results</div>
       <div class="strip">
         <div>
-          <div class="lbl tip">Prediction δ
-            <span class="tiptext">Cash-or-nothing range delta × Yes/No sign.</span>
+          <div class="lbl tip">Correlation
+            <span class="tiptext">Cross-asset ρ between perp returns and event-price returns (sign flipped when offsetting).</span>
           </div>
-          <div class="val">{active_delta:.5f}</div>
+          <div class="val">{display_rho:.4f}</div>
         </div>
         <div>
           <div class="lbl tip">Gamma surcharge
@@ -753,7 +752,7 @@ st.markdown(
 st.markdown(
     f"""
     <div class="block">
-      <div class="kicker">Margin stack</div>
+      <div class="kicker">Margin</div>
       <p class="hint">{perp_asset} perp vs {pred_asset} · {selected_bracket_label}</p>
       <div class="table-wrap">
         <table class="compare compact">
