@@ -480,7 +480,7 @@ header[data-testid="stHeader"],
 [data-testid="stWidgetLabel"] p {
   color: var(--muted) !important;
 }
-.stSelectbox label, .stSlider label, .stNumberInput label, .stRadio label {
+.stSelectbox label, .stNumberInput label, .stRadio label {
   font-family: 'IBM Plex Mono', monospace !important;
   font-size: 0.68rem !important;
   letter-spacing: 0.08em !important;
@@ -492,9 +492,6 @@ header[data-testid="stHeader"],
   border: 1px solid var(--line) !important;
   border-radius: 4px !important;
   color: var(--ink) !important;
-}
-div[data-baseweb="slider"] div[role="slider"] {
-  background: var(--accent) !important;
 }
 .stRadio > div {
   gap: 0.5rem !important;
@@ -573,7 +570,7 @@ st.markdown(
 
 p1, p2 = st.columns(2)
 with p1:
-    perp_spot = st.slider(
+    perp_spot = st.number_input(
         f"{perp_asset} Spot ($)",
         min_value=float(perp_cfg["spot_min"]),
         max_value=float(perp_cfg["spot_max"]),
@@ -588,7 +585,14 @@ p3, p4 = st.columns(2)
 with p3:
     perp_cost = st.number_input("Cost ($)", value=100000.0, step=1000.0, key="perp_cost")
 with p4:
-    perp_leverage = st.slider("Leverage", 1.0, 6.0, 3.0, 0.1, key="perp_lev")
+    perp_leverage = st.number_input(
+        "Leverage",
+        min_value=1.0,
+        max_value=6.0,
+        value=3.0,
+        step=0.1,
+        key="perp_lev",
+    )
 
 total_perp_size = perp_cost * perp_leverage
 st.markdown(
@@ -613,7 +617,7 @@ st.markdown(
 
 q1, q2 = st.columns(2)
 with q1:
-    pred_spot = st.slider(
+    pred_spot = st.number_input(
         f"{pred_asset} Spot ($)",
         min_value=float(pred_cfg["spot_min"]),
         max_value=float(pred_cfg["spot_max"]),
@@ -631,7 +635,14 @@ k_lower, k_upper = next(
 
 q3, q4 = st.columns(2)
 with q3:
-    vol = st.slider("Prediction IV", 0.1, 1.5, 0.5, 0.1, key="pred_iv")
+    vol = st.number_input(
+        "Prediction IV",
+        min_value=0.1,
+        max_value=1.5,
+        value=0.5,
+        step=0.1,
+        key="pred_iv",
+    )
 with q4:
     event_dir = st.radio("Shares", ["Yes (Long)", "No (Short)"], horizontal=True, key="event_dir")
 
