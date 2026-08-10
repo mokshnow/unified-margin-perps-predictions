@@ -313,10 +313,6 @@ header[data-testid="stHeader"],
   padding: 1.75rem 0 0.5rem;
   animation: in 0.55s ease both;
 }
-.block.after-nav {
-  padding-top: 1.75rem;
-  margin-top: -1rem;
-}
 .block h2 {
   font-family: 'IBM Plex Sans', sans-serif;
   font-weight: 600;
@@ -529,118 +525,6 @@ div[data-baseweb="slider"] div[role="slider"] {
   .strip > div { border-right: none !important; border-bottom: 1px solid rgba(230, 238, 244, 0.1); }
   .strip > div:last-child { border-bottom: none; }
 }
-
-.st-key-main_nav {
-  margin: 0 !important;
-  padding: 0 !important;
-  border-bottom: 1px solid var(--line) !important;
-}
-.st-key-main_nav [data-testid="stVerticalBlock"] {
-  gap: 0 !important;
-  row-gap: 0 !important;
-}
-.st-key-main_nav [data-testid="stVerticalBlockBorderWrapper"],
-.st-key-main_nav [data-testid="stElementContainer"],
-.st-key-main_nav [data-testid="element-container"] {
-  margin: 0 !important;
-  padding: 0 !important;
-  min-height: 0 !important;
-}
-.nav-pad {
-  height: 1.35rem;
-  width: 1px;
-  max-width: 1px;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-.st-key-main_nav [data-testid="stSegmentedControl"] {
-  width: fit-content !important;
-  margin: 0 !important;
-}
-.st-key-main_nav [data-testid="stSegmentedControl"] > div {
-  width: fit-content !important;
-  justify-content: flex-start !important;
-  background: transparent !important;
-  border: none !important;
-  gap: 0.65rem !important;
-}
-.st-key-main_nav [data-testid="stSegmentedControl"] * {
-  font-family: 'IBM Plex Mono', monospace !important;
-  font-size: 1.56rem !important;
-  line-height: 1.35 !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.04em !important;
-}
-.st-key-main_nav [data-testid="stSegmentedControl"] label {
-  padding: 0.7rem 1.15rem !important;
-  color: var(--muted) !important;
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  margin: 0 !important;
-}
-.st-key-main_nav [data-testid="stSegmentedControl"] label[data-checked="true"],
-.st-key-main_nav [data-testid="stSegmentedControl"] [aria-checked="true"] {
-  color: var(--accent) !important;
-  box-shadow: inset 0 -2px 0 var(--accent) !important;
-  background: transparent !important;
-}
-.st-key-main_nav [data-testid="stWidgetLabel"] {
-  display: none !important;
-  height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-.guide h3 {
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-weight: 600;
-  font-size: 1.1rem;
-  color: var(--ink);
-  margin: 1.75rem 0 0.55rem;
-}
-.guide h3:first-child { margin-top: 0.5rem; }
-.guide p, .guide li {
-  color: var(--muted) !important;
-  line-height: 1.6;
-  font-size: 0.95rem;
-}
-.guide strong { color: var(--ink); font-weight: 600; }
-.guide code {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.82rem;
-  color: var(--accent);
-  background: rgba(0, 221, 148, 0.08);
-  padding: 0.1rem 0.35rem;
-  border-radius: 3px;
-}
-.guide .eq {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.82rem;
-  color: var(--ink);
-  background: rgba(18, 26, 33, 0.85);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 0.85rem 1rem;
-  margin: 0.75rem 0 1rem;
-  overflow-x: auto;
-  white-space: pre-wrap;
-}
-.guide .flow {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.78rem;
-  line-height: 1.55;
-  color: var(--muted);
-  background: rgba(18, 26, 33, 0.85);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 1rem 1.1rem;
-  margin: 0.75rem 0 1rem;
-  white-space: pre-wrap;
-}
-.guide ul { padding-left: 1.15rem; margin: 0.4rem 0 0.9rem; }
-.guide li { margin-bottom: 0.35rem; }
 </style>
 """,
     unsafe_allow_html=True,
@@ -659,92 +543,9 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-NAV_SIMULATOR = "Simulator"
-NAV_GUIDE = "README"
-
-with st.container(key="main_nav"):
-    st.markdown('<div class="nav-pad"></div>', unsafe_allow_html=True)
-    page = st.segmented_control(
-        "Navigate",
-        options=[NAV_SIMULATOR, NAV_GUIDE],
-        default=NAV_SIMULATOR,
-        label_visibility="collapsed",
-        key="main_nav_control",
-        width="content",
-    )
-    st.markdown('<div class="nav-pad"></div>', unsafe_allow_html=True)
-if page is None:
-    page = NAV_SIMULATOR
-
-if page == NAV_GUIDE:
-    st.markdown(
-        """
-        <div class="block after-nav guide">
-          <div class="kicker">How it works</div>
-          <p>
-            Unified Margin Engine calculates margin requirements for perpetuals hedged with
-            predictions (or vice versa). When bets are inversely correlated, it shows how much
-            collateral can be unlocked.
-          </p>
-          <p>
-            Perps: <strong>BTC, ETH, SOL, HYPE, ZEC</strong>.
-            Predictions: <strong>BTC / ETH / SOL</strong> price at end of 2026.
-          </p>
-
-          <h3>Inputs</h3>
-          <p>
-            Spot, IV, long/short perp, cost &amp; leverage, prediction outcome bracket,
-            Yes/No shares, and contract count.
-          </p>
-
-          <h3>Pricing the outcome</h3>
-          <p>
-            End-of-2026 range markets are cash-or-nothing binaries. A price band is a bull call
-            spread of binaries: <code>price(K_lower) − price(K_upper)</code> via Black–Scholes.
-          </p>
-
-          <h3>Correlation</h3>
-          <p>
-            Joint returns are modeled with a bivariate normal via Cholesky. We back out 90 days
-            of synthetic spots, reprice the event each day, then correlate <em>returns</em>
-            (perp spot vs event price).
-          </p>
-
-          <h3>Exposures &amp; hedge flag</h3>
-          <p>
-            Prediction delta/gamma from the range; Yes → +δ, No → −δ. Opposite-sign exposures
-            mark an offsetting (hedged) book.
-          </p>
-
-          <h3>VaR &amp; unified margin</h3>
-          <p>
-            99% VaR (z = 2.576) with perp haircut and 12% event haircut. A gamma surcharge covers
-            tail delta blow-ups near bracket edges. Unified margin uses a Gaussian-copula style
-            combination of the two VaRs.
-          </p>
-
-          <div class="eq">Isolated = VaR_perp + VaR_event + γ surcharge
-
-Unified = √(VaR_perp² + VaR_event² + 2·ρ·VaR_perp·VaR_event) + γ surcharge
-
-Unlocked = Isolated − Unified</div>
-
-          <div class="flow">spot / IV / size
-    → binary / range price + greeks
-    → synthetic ρ (90d Cholesky paths)
-    → exposures → offsetting?
-    → isolated vs unified margin
-    → capital unlocked</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    st.stop()
-
-# ---------- Simulator ----------
 st.markdown(
     """
-    <div class="block after-nav">
+    <div class="block">
       <div class="kicker">Book</div>
       <p class="hint">Pair a perpetual with an end-of-2026 prediction outcome.</p>
     </div>
