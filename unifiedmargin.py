@@ -764,23 +764,23 @@ st.markdown(
           </thead>
           <tbody>
             <tr>
-              <td>VaR perp</td>
+              <td>VaR Perp</td>
               <td>${var_perp:,.2f}</td>
             </tr>
             <tr>
-              <td>VaR event</td>
+              <td>VaR Event</td>
               <td>${var_event:,.2f}</td>
             </tr>
             <tr>
-              <td>Gamma surcharge</td>
+              <td>Gamma Surcharge</td>
               <td>${surcharge:,.2f}</td>
             </tr>
             <tr>
-              <td>Isolated total</td>
+              <td>Isolated Total</td>
               <td>${isolated:,.2f}</td>
             </tr>
             <tr>
-              <td>Unified total</td>
+              <td>Unified Total</td>
               <td class="hi">${unified:,.2f}</td>
             </tr>
             <tr>
