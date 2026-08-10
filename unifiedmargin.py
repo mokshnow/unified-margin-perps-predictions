@@ -689,27 +689,6 @@ isolated, unified, surcharge = RiskMath.calc_unified_margin(
 capital_unlocked = isolated - unified
 efficiency_gain = (capital_unlocked / isolated) * 100 if isolated > 0 else 0
 
-if is_offsetting and abs(calculated_rho) > 0.1:
-    status_cls, status_label, status_note = "tag", "HEDGED", "Offsetting exposures with meaningful ρ"
-elif is_offsetting and abs(calculated_rho) <= 0.1:
-    status_cls, status_label, status_note = "WARN", "WEAK ρ", "Offsetting but correlation is thin"
-else:
-    status_cls, status_label, status_note = "CRIT", "DIRECTIONAL", "Same-sign book — no margin relief"
-
-days_left = max(int(time_remaining.total_seconds() // 86400), 0)
-
-st.markdown(
-    f"""
-    <div class="row-line" style="margin:0.75rem 0 0.25rem">
-      <span class="{status_cls}">{status_label}</span>
-      &nbsp;{status_note}
-      &nbsp;·&nbsp; ρ <strong style="color:#e6eef4">{display_rho:.4f}</strong>
-      &nbsp;·&nbsp; T−{days_left}d
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
 unlock_cls = "ok" if capital_unlocked > 0 and is_offsetting else ("bad" if not is_offsetting else "")
 margin_cls = "ok" if is_offsetting else "bad"
 
